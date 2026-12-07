@@ -41,6 +41,14 @@ export class AppController {
   }
 
   @ApiOkResponse({
+    description: 'Readiness endpoint for monitors',
+  })
+  @Get('/ready')
+  getReady() {
+    return this.appService.getHealth();
+  }
+
+  @ApiOkResponse({
     description: 'Returns the optimal route',
     type: OptimalRouteResponseDto,
   })
