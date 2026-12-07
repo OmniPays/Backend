@@ -1,7 +1,7 @@
 {
-  "name": "soroswap-backend",
+  "name": "omnipays-backend",
   "version": "0.0.1",
-  "description": "",
+  "description": "OmniPays NestJS backend for Soroban pool indexing, routing, and analytics.",
   "author": "",
   "private": true,
   "license": "UNLICENSED",
