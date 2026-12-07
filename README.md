@@ -145,6 +145,13 @@ curl -X POST 'http://localhost:4000/events/pool/<pool-contract>?network=TESTNET'
 - The provided Dockerfile builds a compiled image, runs as a non-root user, and checks TCP connectivity to the configured `PORT`. Keep PostgreSQL, Redis, and Mercury traffic on private networks.
 - Trigger `POST /update_database` explicitly when new subscriptions must be imported; startup will not mutate the database contents.
 
+## Documentation
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Operations](docs/operations.md)
+- [Architecture](docs/architecture.md)
+
 ## Security and authentication
 
 Every route is protected by `AuthMiddleware`, which validates the `apiKey` header with a timing-safe comparison. Health checks and Swagger remain reachable through the same middleware, so monitoring clients must send the key. The API key is loaded from `API_KEY`, is required in every environment, and should be rotated through the deployment environment.
