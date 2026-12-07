@@ -33,6 +33,14 @@ export class AppController {
   }
 
   @ApiOkResponse({
+    description: 'Alias health endpoint for monitors',
+  })
+  @Get('/health')
+  getHealthAlias() {
+    return this.appService.getHealth();
+  }
+
+  @ApiOkResponse({
     description: 'Returns the optimal route',
     type: OptimalRouteResponseDto,
   })
