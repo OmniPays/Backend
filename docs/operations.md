@@ -4,6 +4,7 @@
 
 `GET /` returns service health and database connectivity status (HTTP 200 when DB connected, 503 otherwise).
 `GET /health` is an alias for monitors.
+`GET /ready` returns the same connectivity-backed readiness signal.
 
 ## Startup
 
