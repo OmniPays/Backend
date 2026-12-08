@@ -33,10 +33,11 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('Soroswap Backend')
-    .setDescription('The Soroswap Backend API')
+    .setTitle('OmniPays Backend')
+    .setDescription('OmniPays Backend API for Soroban pool indexing, routing, and analytics')
     .setVersion('1.0')
-    .addTag('soroswap-backend')
+    .addTag('omnipays-backend')
+    .addApiKey({ type: 'apiKey', name: 'apiKey', in: 'header' }, 'apiKey')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
