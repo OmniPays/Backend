@@ -4,6 +4,7 @@ export const configLoader = () => {
     backendURL: process.env.BACKEND_URL,
     port: Number(process.env.PORT ?? 4000),
     corsOrigins: process.env.CORS_ORIGINS,
+    nodeEnv: process.env.NODE_ENV ?? 'development',
     redis: {
       host: process.env.REDIS_HOST,
       port: Number(process.env.REDIS_PORT ?? 6379),
