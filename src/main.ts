@@ -12,6 +12,7 @@ async function bootstrap() {
   }
 
   const app = await NestFactory.create(AppModule);
+  app.enableShutdownHooks();
   const configuredOrigins = configLoader().corsOrigins;
   const corsOrigins = configuredOrigins
     ? configuredOrigins
