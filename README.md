@@ -2,8 +2,10 @@
 
 [![CI](https://github.com/OmniPays/Backend/actions/workflows/ci.yml/badge.svg)](https://github.com/OmniPays/Backend/actions/workflows/ci.yml)
 [![License: UNLICENSED](https://img.shields.io/badge/license-UNLICENSED-lightgrey.svg)](package.json)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](package.json)
+[![NestJS](https://img.shields.io/badge/NestJS-10-E0234E?logo=nestjs&logoColor=white)](package.json)
 
-NestJS REST API for OmniPays liquidity pools and swap routes on Stellar/Soroban. The service reads on-chain ledger entries and contract events through Mercury, stores subscription metadata in PostgreSQL with Prisma, caches aggregate responses in Redis, and exposes analytics and routing endpoints for Soroswap and Phoenix pools.
+OmniPays Backend is a NestJS REST API for liquidity pool indexing, swap routing, and protocol analytics on Stellar/Soroban. It ingests on-chain ledger entries and contract events through Mercury, persists subscription metadata in PostgreSQL via Prisma, caches aggregate responses in Redis, and serves routing/analytics endpoints for Soroswap and Phoenix pools.
 
 ## Architecture
 
