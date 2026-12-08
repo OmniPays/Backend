@@ -49,6 +49,14 @@ export class AppController {
   }
 
   @ApiOkResponse({
+    description: 'Service version and network support',
+  })
+  @Get('/version')
+  getVersion() {
+    return this.appService.getVersion();
+  }
+
+  @ApiOkResponse({
     description: 'Returns the optimal route',
     type: OptimalRouteResponseDto,
   })
