@@ -3,6 +3,7 @@ import { ApiHeader, ApiOkResponse } from '@nestjs/swagger';
 import { AppService } from './app.service';
 import { NetworkApiQuery } from './decorators';
 import {
+  HealthResponseDto,
   OptimalRouteRequestBodyDto,
   OptimalRouteResponseDto,
   QueryNetworkDto,
@@ -18,15 +19,8 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @ApiOkResponse({
-    description: 'Returns a message',
-    schema: {
-      type: 'object',
-      properties: {
-        message: {
-          type: 'string',
-        },
-      },
-    },
+    description: 'Service health',
+    type: HealthResponseDto,
   })
   @Get('/')
   getHealth() {
@@ -35,6 +29,7 @@ export class AppController {
 
   @ApiOkResponse({
     description: 'Alias health endpoint for monitors',
+    type: HealthResponseDto,
   })
   @Get('/health')
   getHealthAlias() {
@@ -43,6 +38,7 @@ export class AppController {
 
   @ApiOkResponse({
     description: 'Readiness endpoint for monitors',
+    type: HealthResponseDto,
   })
   @Get('/ready')
   getReady() {
