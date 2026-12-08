@@ -37,6 +37,14 @@ export class AppService {
     return { ...health, status: 'OK' };
   }
 
+  getVersion() {
+    return {
+      name: 'omnipays-backend',
+      version: process.env.npm_package_version || '0.0.1',
+      networkSupport: ['MAINNET', 'TESTNET'],
+    };
+  }
+
   getOptimalRoute(
     network: Network,
     body: OptimalRouteRequestBodyDto,
