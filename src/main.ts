@@ -46,5 +46,6 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, document);
 
   await app.listen(port);
+  console.log(`OmniPays Backend listening on port ${port}`);
 }
 bootstrap();
