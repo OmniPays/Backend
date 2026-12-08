@@ -6,6 +6,7 @@ import {
   OptimalRouteRequestBodyDto,
   OptimalRouteResponseDto,
   QueryNetworkDto,
+  VersionResponseDto,
 } from './dto';
 
 @ApiHeader({
@@ -50,6 +51,7 @@ export class AppController {
 
   @ApiOkResponse({
     description: 'Service version and network support',
+    type: VersionResponseDto,
   })
   @Get('/version')
   getVersion() {
