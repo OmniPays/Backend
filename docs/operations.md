@@ -1,19 +1,25 @@
 # Operations
 
-## Health
+## Health checks
 
-`GET /` returns service health and database connectivity status (HTTP 200 when DB connected, 503 otherwise).
-`GET /health` is an alias for monitors.
-`GET /ready` returns the same connectivity-backed readiness signal.
+- `GET /health` returns service/database status and fails with `503` when the database is unavailable.
+- `GET /ready` mirrors health for orchestrators that use a readiness probe.
+- `GET /version` returns the running service name/version and supported networks.
 
-## Startup
+## Caching
 
-- Apply migrations: `yarn prisma migrate deploy`
-- Start service: `yarn start:prod`
-- Import subscriptions manually when needed: `POST /update_database?network=<TESTNET|MAINNET>`
+The API uses Redis (`REDIS_HOST`, `REDIS_PORT`) for aggregate response caching. Ensure Redis is reachable before serving traffic; cache misses fall back to upstream/DB work and may increase latency.
+
+## Database
+
+Run Prisma migrations before starting the service against a fresh database:
+
+```bash
+npx prisma migrate deploy
+```
 
 ## Security
 
-- Require `API_KEY` on all routes.
-- Set strict `CORS_ORIGINS` in production.
-- Keep DB/Redis private.
+- Require `apiKey` on all non-Swagger routes.
+- Restrict `CORS_ORIGINS` in production.
+- Keep Mercury and database credentials in secret managers, not source control.
